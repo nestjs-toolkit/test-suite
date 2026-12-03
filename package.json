@@ -1,9 +1,33 @@
 {
   "name": "@nestjs-toolkit/test-suite",
-  "version": "2.0.13",
+  "version": "2.1.0",
   "description": "Test suite for NestJS applications",
   "author": "Valmir Barbosa",
   "license": "MIT",
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./clients": {
+      "types": "./clients/index.d.ts",
+      "default": "./clients/index.js"
+    },
+    "./personas": {
+      "types": "./personas/index.d.ts",
+      "default": "./personas/index.js"
+    },
+    "./queues": {
+      "types": "./queues/index.d.ts",
+      "default": "./queues/index.js"
+    },
+    "./*": {
+      "types": "./*.d.ts",
+      "default": "./*.js"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "rimraf -rf dist && tsc -p tsconfig.build.json && yarn copy",
     "copy": "cp package.json README.md LICENSE dist",
@@ -19,9 +43,20 @@
   },
   "peerDependencies": {
     "@nestjs-toolkit/base": "*",
-    "@nestjs/common": "^8.0.0 || ^9.0.0 || ^10.0.0",
+    "@nestjs/bull": "*",
+    "@nestjs/bull-shared": "*",
+    "@nestjs/common": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0",
     "@nestjs/platform-fastify": "*",
     "collect.js": "*"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/bull": {
+      "optional": true
+    },
+    "@nestjs/bull-shared": {
+      "optional": true
+    }
   },
   "dependencies": {
     "bson": "^6.9.0",
